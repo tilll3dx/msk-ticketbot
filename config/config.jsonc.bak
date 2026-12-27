@@ -1,0 +1,283 @@
+{
+  // ─── Startup ─────────────────────────────────────────────────────────────────
+  "showLog": true,                   // Show INFO log messages on startup (commands, events, components)
+
+  // ─── Bot Appearance ──────────────────────────────────────────────────────────
+  "mainColor": "#3046b0",
+  "lang": "de",                    // "en", "de", "fr", "es", "pt", "pl", "hu" or "ja"
+  "transcriptDesign": "modern",    // HTML transcript style: "modern" (new MSK design) or "classic" (old Discord-style)
+  "transcriptLang": "de",          // HTML transcript language: "en", "de", "fr", "es", "pt", "pl", "hu" or "ja" (falls back to English if omitted/unsupported)
+
+  // ─── Ticket Panel ────────────────────────────────────────────────────────────
+  "openTicketChannelId": "1585016931608699052",
+
+  // ─── Panel Settings ───────────────────────────────────────────────────────────
+  "panel": {
+    "interactionType": "BUTTON",     // "BUTTON"      → green button → ephemeral select menu
+                                     // "SELECT_MENU"  → select menu directly in panel (auto-resets after use)
+    "autoUpdateOnStart": true,       // true → refresh the existing /setup panel on every bot start
+                                     //        (picks up embed/text changes after an update — no need to re-run /setup)
+    "logo": {
+      "enabled": true,             // Set to true to show a banner image in the panel
+      "file": "custom-logo-12222bb88c48294e.png"            // Filename inside the assets/ folder
+    },
+    "banner": {
+      "enabled": false,            // Set to true to show a banner image in the panel
+      "file": "custom-banner-83aeb0d0971b064e.png"         // Filename inside the assets/ folder
+    }
+  },
+
+  // ─── Ticket Types ────────────────────────────────────────────────────────────
+  "ticketTypes": [
+    {
+      "codeName": "community",
+      "name": "Community & Discord-Server",
+      "description": "Fragen zur Community und zum GM Discord-Server",
+      "emoji": "🎮",
+      "color": "#2d22c9",
+      "categoryId": "1416744983129755819",
+      "priority": "medium",
+      "ticketNameOption": "COMMUNITY-USERNAME-TICKETCOUNT",
+      "customDescription": "Willkommen im Support! 👋\n\nDu hast ein Ticket zum Thema GM Discord-Server geöffnet. Beschreibe dein Anliegen bitte so genau wie möglich – je mehr Infos, desto schneller können wir helfen.\n\nUnser Team meldet sich schnellstmöglich. Bitte hab einen Moment Geduld. 💬",
+      "cantAccess": [],
+      "requiredRoles": [],
+      "staffRoles": [],
+      "askQuestions": false,
+      "questions": []
+    },
+    {
+      "codeName": "game",
+      "name": "Game Help",
+      "description": "Du brauchst Hilfe in Match oder Meredian? Dann hier...",
+      "emoji": "🕹️",
+      "color": "",
+      "categoryId": "1416744983129755819",
+      "priority": "medium",
+      "ticketNameOption": "GAME-USERNAME-TICKETCOUNT",
+      "customDescription": "Willkommen im Support! 👋\n\nUnser Team meldet sich schnellstmöglich. Bitte hab einen Moment Geduld. 💬",
+      "cantAccess": [],
+      "requiredRoles": [],
+      "staffRoles": [],
+      "askQuestions": true,
+      "questions": [
+        {
+          "label": "Für welches Game brauchst du Hilfe?",
+          "placeholder": "",
+          "style": "SHORT",
+          "maxLength": 100
+        }
+      ]
+    },
+    {
+      "codeName": "website",
+      "name": "GM Website & GM Tools",
+      "description": "Alle Fragen rund um die GM Website & GM Tools",
+      "emoji": "🌐",
+      "color": "#3230b0",
+      "categoryId": "1416744983129755819",
+      "priority": "medium",
+      "ticketNameOption": "TEC-USERNAME-TICKETCOUNT",
+      "customDescription": "Willkommen im Support! 👋\n\nDu hast ein Ticket zum Thema GM Website & GM Tools geöffnet. Beschreibe dein Anliegen bitte so genau wie möglich – je mehr Infos, desto schneller können wir helfen.\nWelches Gerät/Browser? Seit wann? Screenshots helfen.\n\nUnser Team meldet sich schnellstmöglich. Bitte hab einen Moment Geduld. 💬",
+      "cantAccess": [],
+      "requiredRoles": [],
+      "staffRoles": [],
+      "askQuestions": false,
+      "questions": []
+    },
+    {
+      "codeName": "nickname",
+      "name": "NickName ändern",
+      "description": "Lass deinen Namen hier auf deinen InGame-Namen ändern.",
+      "emoji": "👤",
+      "color": "",
+      "categoryId": "1416744983129755819",
+      "priority": "low",
+      "ticketNameOption": "NICKNAME-USERNAME-TICKETCOUNT",
+      "customDescription": "Willkommen im Support! 👋\n\nUnser Team meldet sich schnellstmöglich. Bitte hab einen Moment Geduld. 💬",
+      "cantAccess": [],
+      "requiredRoles": [],
+      "staffRoles": [],
+      "askQuestions": false,
+      "questions": []
+    },
+    {
+      "codeName": "get-your-card",
+      "name": "ɢᴇᴛ-ʏᴏᴜʀ-ᴄᴀʀᴅ",
+      "description": "Hol dir deine GM Member-Card",
+      "emoji": "🪪",
+      "color": "#aec11a",
+      "categoryId": "1416744983129755819",
+      "priority": "low",
+      "ticketNameOption": "CARD-USERNAME-TICKETCOUNT",
+      "customDescription": "Willkommen im Support! 👋\n\nUnser Team meldet sich schnellstmöglich. Bitte hab einen Moment Geduld. 💬",
+      "cantAccess": [],
+      "requiredRoles": [],
+      "staffRoles": [],
+      "askQuestions": true,
+      "questions": [
+        {
+          "label": "Nenne uns bitte zum Abgleich deinen InGame-Namen ",
+          "placeholder": "Dein Name im Game",
+          "style": "SHORT",
+          "maxLength": 100
+        }
+      ]
+    },
+    {
+      "codeName": "get-your-badge",
+      "name": "ɢᴇᴛ-ʏᴏᴜʀ-ʙᴀᴅɢᴇ",
+      "description": "Hol dir dein Treue-Badge!",
+      "emoji": "🏅",
+      "color": "",
+      "categoryId": "1416744983129755819",
+      "priority": "low",
+      "ticketNameOption": "BADGE-USERNAME-TICKETCOUNT",
+      "customDescription": "Willkommen im Support! 👋\n\nUnser Team meldet sich schnellstmöglich. Bitte hab einen Moment Geduld. 💬",
+      "cantAccess": [],
+      "requiredRoles": [],
+      "staffRoles": [],
+      "askQuestions": false,
+      "questions": []
+    },
+    {
+      "codeName": "beschwerde",
+      "name": "Beschwerde ",
+      "description": "Wenn du dich über jemand oder etwas beschweren willst ...",
+      "emoji": "🚩",
+      "color": "#a01303",
+      "categoryId": "1416744983129755819",
+      "priority": "high",
+      "ticketNameOption": "BESCHWERDE-USERNAME-TICKETCOUNT",
+      "customDescription": "Willkommen im Support! 👋\n\nBitte beschreibe dein Anliegen so genau wie möglich.\nUnser Team meldet sich schnellstmöglich. Bitte hab einen Moment Geduld. 💬",
+      "cantAccess": [],
+      "requiredRoles": [],
+      "staffRoles": [],
+      "askQuestions": true,
+      "questions": [
+        {
+          "label": "Über wen möchtest du dich beschwerden? ",
+          "placeholder": "Name Betroffener",
+          "style": "SHORT",
+          "maxLength": 100
+        },
+        {
+          "label": "Wo ist der Vorfall passiert ? ",
+          "placeholder": "z.B.  GM-Server, German Beach Match oder Mere, .. ",
+          "style": "SHORT",
+          "maxLength": 100
+        }
+      ]
+    }
+  ],
+
+  // Default ticket channel name template (USERNAME, USERID, TICKETCOUNT)
+  "ticketNameOption": "",
+
+  // ─── Claim Options ───────────────────────────────────────────────────────────
+  "claimOption": {
+    "claimButton": true,
+    // Name after claiming: S_ = staff, U_ = user (USERNAME, USERID, TICKETCOUNT)
+    "nameWhenClaimed": "✔️ ticket-U_USERNAME",
+    "categoryWhenClaimed": "1416744985080107009"                 // Category ID to move ticket to when claimed, or ""
+  },
+
+  // ─── Access Control ──────────────────────────────────────────────────────────
+  // Global staff roles: see and handle every ticket type WITHOUT its own staffRoles.
+  // A type with staffRoles is handled by those roles only (channel access, claim,
+  // close, lock, move, notes, reminders); list a global role there too if it
+  // should keep access. Administrators can always act. Open tickets of a type
+  // that is later removed from this file fall back to these global roles.
+  "rolesWhoHaveAccessToTheTickets": [
+    "1393294114522398810",
+    "1393293775014465787",
+    "1393308742409392198"
+  ],
+  "rolesWhoCanNotCreateTickets": [],
+
+  // ─── Ping on Open ────────────────────────────────────────────────────────────
+  "pingRoleWhenOpened": true,
+  "roleToPingWhenOpenedId": [
+    "1393294114522398810"
+  ],
+
+  // ─── Logging ─────────────────────────────────────────────────────────────────
+  "logs": true,
+  "logsChannelId": "1415408184755224606",
+
+  // ─── Update Notice ───────────────────────────────────────────────────────────
+  // Posts a message in the log channel when a newer release is on GitHub.
+  // Needs "logsChannelId" above; without it nothing is posted. The same version
+  // is never announced twice, not even after a restart.
+  "updateNotification": {
+    "enabled": true,                          // Default on
+    "intervalHours": 1                        // How often to check (minimum 0.25 = 15 min)
+  },
+
+  // ─── Close Options ───────────────────────────────────────────────────────────
+  "closeOption": {
+    "closeButton": true,
+    "dmUser": true,                           // DM the user when ticket is closed
+    "createTranscript": true,                 // Attach HTML transcript to the log message
+    "transcriptToUser": true,                 // Include the transcript (link or file) in the close DM; false = staff only
+    "askReason": true,
+    "whoCanCloseTicket": "EVERYONE",          // "EVERYONE" or "STAFFONLY"
+    "closeTicketCategoryId": "1416744986028015768"               // Category ID to move closed tickets to, or "" to not move
+  },
+
+  // ─── Reopen Options ──────────────────────────────────────────────────────────
+  "reopenOption": {
+    "enabled": true,                          // Allow closed tickets to be reopened (button + /reopen command)
+    "button": true,                           // Show a "♻️ Reopen" button on the closed-ticket message
+    "whoCanReopen": "STAFFONLY"               // "EVERYONE" or "STAFFONLY" — note: closed channels are usually staff-visible only
+  },
+
+  // ─── Rating System ───────────────────────────────────────────────────────────
+  "ratingSystem": {
+    "enabled": true,                          // Ask user to rate support after ticket closes
+    "dmUser": true,                           // Send rating request via DM
+    "ratingsChannelId": "1415408184755224606",  // Channel where ratings are posted publicly
+    "commentRoles": [
+      "1393294114522398810"
+    ]               // Role IDs allowed to use the "Comment Feedback" message
+                                              // context menu on a posted rating. Empty = your normal
+                                              // staff roles. Administrators always may.
+  },
+
+  // ─── Staff Reminder ───────────────────────────────────────────────────────────
+  "staffReminder": {
+    "enabled": true,
+    "afterHours": 1,                          // Ping staff in the ticket after X hours without any message
+    "pingRoles": true                         // Whether to @mention the configured staff roles
+  },
+
+  // ─── Auto-Close ──────────────────────────────────────────────────────────────
+  "autoClose": {
+    "enabled": true,
+    "inactiveHours": 48,                      // Close ticket after this many hours without a message
+    "warnBeforeHours": 6,                     // Warn in the channel X hours before auto-close
+    "excludeClaimed": true                    // Don't auto-close claimed tickets
+  },
+
+  // ─── Limits ──────────────────────────────────────────────────────────────────
+  // The number of tickets the user can open while another one is already open.
+  "maxTicketOpened": 3,                       // 0 = unlimited
+
+  // ─── Bot Status ──────────────────────────────────────────────────────────────
+  "status": {
+    "enabled": true,
+    "dynamic": true,                          // If true, uses dynamicText template instead of text
+    "dynamicText": "🎫 {open} open / {total} total tickets",  // Available placeholders: {open}, {total}, {closed}
+    "dynamicInterval": 5,                     // Update interval in minutes (only when dynamic: true)
+    "text": "Support Tickets",
+    "type": "WATCHING",                       // PLAYING, WATCHING, LISTENING, STREAMING, COMPETING
+    "url": "",                                // Only for STREAMING type
+    "status": "online"                        // online, idle, dnd, invisible
+  },
+
+  // ─── User Notifications ──────────────────────────────────────────────────────
+  "userNotifications": {
+    "enabled": true                           // Show a "🔕 Notify me" button in new tickets.
+                                              // Users opt in to receive a DM when staff first replies.
+                                              // Rate-limited to max 1 DM per 30 min per ticket.
+  }
+}
